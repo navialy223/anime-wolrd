@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime World</title>
+<style>
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{color:#e50914;font-size:26px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:10px}
+button{background:#e50914;color:white;border:0;padding:12px;border-radius:5px;cursor:pointer}
+.hero{padding:90px 7%;background:linear-gradient(90deg,#080808,#491020,#101010);min-height:250px}
+.hero h1{font-size:42px;max-width:550px}
+.hero p{color:#ddd;line-height:1.6}
+section{padding:30px 5%}
+.search{padding:14px;width:90%;max-width:400px;background:#222;color:white;border:1px solid #555;border-radius:5px}
+.filters{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.filters button{background:#333}
+.filters .active{background:#e50914}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.card{background:#202020;border-radius:8px;overflow:hidden}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:bold;font-size:19px;background:linear-gradient(145deg,#76203e,#17152e)}
+.card:nth-child(even) .poster{background:linear-gradient(145deg,#174c63,#30203f)}
+.info{padding:12px}
+.info p{color:#aaa;font-size:12px}
+.info a{color:#ff5050;text-decoration:none;font-size:12px}
+footer{text-align:center;background:#080808;padding:30px;color:#aaa}
+@media(max-width:600px){.hero h1{font-size:32px}header{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ANIME WORLD</div>
+<nav>
+<a href="#home" id="home">Home</a>
+<a href="#anime">Anime</a>
+<a href="#movies">Movies</a>
+</nav>
+<button onclick="language()">Kiswahili</button>
+</header>
+
+<div class="hero">
+<h1 id="title">Discover Your Next Favourite Story</h1>
+<p id="description">Explore amazing anime, blockbuster movies and unforgettable entertainment from around the world.</p>
+<button onclick="document.getElementById('catalog').scrollIntoView()">Explore Now</button>
+</div>
+
+<section>
+<input class="search" id="search" placeholder="Search anime or movies..." oninput="render()">
+<div class="filters">
+<button class="active" onclick="choose('all',this)">All</button>
+<button onclick="choose('anime',this)">Anime</button>
+<button onclick="choose('movie',this)">Movies</button>
+</div>
+</section>
+
+<section id="catalog">
+<h2>Popular Anime & Movies</h2>
+<div class="grid" id="grid"></div>
+<p id="empty" hidden>No results found.</p>
+</section>
+
+<footer>
+<h3 style="color:#e50914">ANIME WORLD</h3>
+<p>Discover. Explore. Enjoy.</p>
+<p>Legal Anime & Movie Discovery Platform</p>
+<p>© 2026 Anime World</p>
+</footer>
+
+<script>
+const items=[
+["Demon Slayer","anime",2019],
+["Attack on Titan","anime",2013],
+["One Piece","anime",1999],
+["Jujutsu Kaisen","anime",2020],
+["Your Name","anime",2016],
+["Death Note","anime",2006],
+["Interstellar","movie",2014],
+["Inception","movie",2010],
+["Titanic","movie",1997],
+["Avatar","movie",2009],
+["The Dark Knight","movie",2008],
+["Jurassic World","movie",2015]
+];
+let filter="all";
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let results=items.filter(x=>(filter==="all"||x[1]===filter)&&x[0].toLowerCase().includes(q));
+let grid=document.getElementById("grid");
+grid.innerHTML="";
+results.forEach(x=>{
+let card=document.createElement("div");
+card.className="card";
+let poster=document.createElement("div");
+poster.className="poster";
+poster.textContent=x[0];
+let info=document.createElement("div");
+info.className="info";
+let name=document.createElement("strong");
+name.textContent=x[0];
+let details=document.createElement("p");
+details.textContent=x[1].toUpperCase()+" • "+x[2];
+let link=document.createElement("a");
+link.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[0]+" official trailer");
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Find official trailer ↗";
+info.append(name,details,link);
+card.append(poster,info);
+grid.append(card);
+});
+document.getElementById("empty").hidden=results.length!==0;
+}
+function choose(type,button){
+filter=type;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+let sw=false;
+function language(){
+sw=!sw;
+document.querySelector("header button").textContent=sw?"English":"Kiswahili";
+document.getElementById("title").textContent=sw?"Gundua Hadithi Unazozipenda":"Discover Your Next Favourite Story";
+document.getElementById("description").textContent=sw?"Gundua anime nzuri na filamu kutoka duniani kote.":"Explore amazing anime, blockbuster movies and unforgettable entertainment from around the world.";
+document.getElementById("search").placeholder=sw?"Tafuta anime au filamu...":"Search anime or movies...";
+document.getElementById("home").textContent=sw?"Nyumbani":"Home";
+}
+render();
+</script>
+</body>
+</html>
